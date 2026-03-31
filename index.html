@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MorganMate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+
+background:url("theme.jpg");
+background-size:cover;
+background-position:center;
+height:100vh;
+display:flex;
+color:white;
+
+}
+
+/* overlay */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+backdrop-filter:blur(4px);
+}
+
+/* sidebar */
+
+.sidebar{
+
+position:relative;
+width:240px;
+background:rgba(0,0,0,0.6);
+padding:25px;
+display:flex;
+flex-direction:column;
+z-index:2;
+}
+
+.logo{
+font-family:Pacifico;
+font-size:24px;
+color:#00ffd5;
+margin-bottom:35px;
+text-shadow:0 0 15px #00ffd5;
+}
+
+.sidebar button{
+
+background:none;
+border:none;
+color:white;
+padding:12px;
+margin-bottom:10px;
+text-align:left;
+cursor:pointer;
+border-radius:8px;
+transition:0.3s;
+
+}
+
+.sidebar button:hover{
+
+background:#00ffd530;
+transform:translateX(6px);
+
+}
+
+/* main */
+
+.main{
+
+position:relative;
+flex:1;
+padding:40px;
+z-index:2;
+}
+
+/* header */
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+
+}
+
+.title{
+
+font-family:Pacifico;
+font-size:40px;
+color:#00ffd5;
+text-shadow:0 0 20px #00ffd5;
+
+}
+
+.ceo{
+
+font-size:14px;
+opacity:0.8;
+
+}
+
+/* sections */
+
+.section{
+
+display:none;
+animation:fadeSlide 0.5s ease;
+
+}
+
+.active{
+
+display:block;
+
+}
+
+@keyframes fadeSlide{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* sale grid */
+
+.sale-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:20px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(6px);
+padding:15px;
+border-radius:10px;
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+box-shadow:0 0 20px #00ffd5;
+
+}
+
+.card img{
+
+width:100%;
+border-radius:8px;
+margin-bottom:10px;
+
+}
+
+/* buttons */
+
+.btn{
+
+background:#00ffd5;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+/* form */
+
+.form{
+
+margin-top:25px;
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:10px;
+
+}
+
+.form input,
+.form textarea{
+
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#333;
+color:white;
+
+}
+
+/* chat */
+
+.chatbox{
+
+position:fixed;
+bottom:20px;
+right:20px;
+width:260px;
+background:#1e1e1e;
+border-radius:10px;
+box-shadow:0 0 15px black;
+display:none;
+flex-direction:column;
+z-index:5;
+
+}
+
+.chat-header{
+
+background:#00ffd5;
+color:black;
+padding:8px;
+border-radius:10px 10px 0 0;
+
+}
+
+.chat-messages{
+
+height:150px;
+overflow:auto;
+padding:10px;
+font-size:13px;
+
+}
+
+.chat-input{
+
+display:flex;
+
+}
+
+.chat-input input{
+
+flex:1;
+border:none;
+padding:8px;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">MorganMate</div>
+
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('explore')">Explore</button>
+<button onclick="show('videos')">Videos</button>
+<button onclick="show('sale')">Market</button>
+<button onclick="show('account')">Account</button>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<div class="title">Find Best Morgan Mate</div>
+
+<div class="ceo">
+CEO Samuel Thakuri
+</div>
+
+</div>
+
+<!-- dashboard -->
+
+<div id="dashboard" class="section active">
+
+<p>
+Welcome to MorganMate. Explore deals, watch videos, and connect with sellers easily.
+</p>
+
+</div>
+
+<!-- explore -->
+
+<div id="explore" class="section">
+
+<h2>Explore</h2>
+
+<input placeholder="Search items or topics..." style="width:100%;padding:10px;border-radius:6px;border:none;background:#333;color:white">
+
+</div>
+
+<!-- videos -->
+
+<div id="videos" class="section">
+
+<h2>Uploaded Videos</h2>
+
+<video controls width="350">
+<source src="video1.mp4">
+</video>
+
+<h2 style="margin-top:20px">Explore Videos</h2>
+
+<iframe width="350" height="200"
+src="https://www.youtube.com/embed/ysz5S6PUM-U">
+</iframe>
+
+</div>
+
+<!-- sale -->
+
+<div id="sale" class="section">
+
+<h2>Market</h2>
+
+<div class="sale-grid" id="items">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+<p><b>Price:</b> $250</p>
+<p>iPhone 12 good condition</p>
+
+<button class="btn" onclick="openChat()">Chat Seller</button>
+
+</div>
+
+</div>
+
+<div class="form">
+
+<h3>Add Item For Sale</h3>
+
+<input type="file" id="img">
+
+<input id="price" placeholder="Price">
+
+<textarea id="desc" placeholder="Description"></textarea>
+
+<input id="contact" placeholder="Contact info">
+
+<button class="btn" onclick="addItem()">Add Item</button>
+
+</div>
+
+</div>
+
+<!-- account -->
+
+<div id="account" class="section">
+
+<h2>Account</h2>
+
+<button class="btn">Sign up with Email</button>
+
+<br><br>
+
+<button class="btn">Continue with Google</button>
+
+</div>
+
+</div>
+
+<!-- chat -->
+
+<div class="chatbox" id="chat">
+
+<div class="chat-header">
+
+Chat with Seller
+
+</div>
+
+<div class="chat-messages" id="messages"></div>
+
+<div class="chat-input">
+
+<input id="msg">
+
+<button onclick="send()">Send</button>
+
+</div>
+
+</div>
+
+<script>
+
+function show(id){
+
+document.querySelectorAll('.section').forEach(s=>{
+
+s.classList.remove('active')
+
+})
+
+document.getElementById(id).classList.add('active')
+
+}
+
+function addItem(){
+
+let price=document.getElementById("price").value
+let desc=document.getElementById("desc").value
+let contact=document.getElementById("contact").value
+let img=document.getElementById("img").files[0]
+
+if(!img)return
+
+let reader=new FileReader()
+
+reader.onload=function(){
+
+let card=document.createElement("div")
+
+card.className="card"
+
+card.innerHTML=`
+<img src="${reader.result}">
+<p><b>Price:</b> ${price}</p>
+<p>${desc}</p>
+<p>${contact}</p>
+<button class="btn" onclick="openChat()">Chat Seller</button>
+`
+
+document.getElementById("items").appendChild(card)
+
+}
+
+reader.readAsDataURL(img)
+
+}
+
+function openChat(){
+
+document.getElementById("chat").style.display="flex"
+
+}
+
+function send(){
+
+let msg=document.getElementById("msg").value
+
+if(msg==="")return
+
+let box=document.getElementById("messages")
+
+box.innerHTML+=`<div>You: ${msg}</div>`
+
+document.getElementById("msg").value=""
+
+box.scrollTop=box.scrollHeight
+
+}
+
+</script>
+
+</body>
+</html>
